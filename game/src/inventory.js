@@ -23,8 +23,6 @@ export const ITEMS = {
   tea: { name: 'Cold Tea', desc: 'Bram brewed it hours ago. Still drinkable.' },
 };
 
-export const ITEM_ORDER = Object.keys(ITEMS);
-
 export function itemName(id) {
   return ITEMS[id] ? ITEMS[id].name : id;
 }

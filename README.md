@@ -1,4 +1,4 @@
-# Emberwick Light — 5 rooms, 14 puzzles, 18 items, 9 feats, 2 modes
+# Emberwick Light — 5 rooms, 14 puzzles, 19 items, 9 feats, 2 modes
 
 [![make.fun](https://make.fun/badge/best-point-and-click-game-20261206-2000.svg)](https://make.fun/c/best-point-and-click-game-20261206-2000)
 [![rank](https://make.fun/badge/best-point-and-click-game-20261206-2000/kurakmisan/emberwick-light/rank.svg)](https://make.fun/c/best-point-and-click-game-20261206-2000)
@@ -14,7 +14,7 @@ The Great Lantern is dark, and the fog fleet sails at dawn. Mara, the keeper's a
 
 - **5 named rooms to explore**: Lantern Room, Lighthouse Stair, Keeper's Cottage, Tidepool Beach, Clockmaker's Workshop — each painted in its own palette, with its own focal point.
 - **14 story puzzles**: every one solved from the story (a key for a cabinet, oil for a crank, a biscuit for a cat, a code from a logbook) — never by combining everything with everything.
-- **18 collectable items** with their own drawn icons, in a paged inventory strip.
+- **19 collectable items** with their own drawn icons, in a paged inventory strip.
 - **9 feats** (First Light, Cat Whisperer, Gear Master, Tide Scholar, Speed Keeper, No Hint Run, Collector, Sharp Eyes, Old Friend).
 - **2 modes**: Story (untimed, hints allowed) and Fog Rush (timed to dawn, score ×2, no hints).
 - **NPCs who remember**: Old Bram, Miso the cat and Wren the fisher-girl change what they say after you help them — and remember what you did.

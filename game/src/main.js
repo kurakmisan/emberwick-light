@@ -9,7 +9,7 @@ import { PUZZLES } from './puzzles.js';
 import { renderFrame } from './render.js';
 import { handleClick, handleHover, handleKey, cursorFor } from './input.js';
 import { applyShot } from './shots.js';
-import { playClick, playSolve, playWin } from './audio.js';
+import { playClick, playSolve, playFeat, playWin, playWrong } from './audio.js';
 
 const canvas = document.getElementById('game');
 const ctx = canvas.getContext('2d');
@@ -76,6 +76,8 @@ function toViewCoords(event) {
 canvas.addEventListener('click', (event) => {
   const { x, y } = toViewCoords(event);
   const before = state.puzzlesSolved.length;
+  const wrongBefore = state.wrongTries;
+  const featsBefore = state.featsUnlocked.length;
   const result = handleClick(state, x, y);
   if (result === 'start') {
     playClick();
@@ -91,8 +93,9 @@ canvas.addEventListener('click', (event) => {
     state = createState(state.mode);
     state.screen = 'title';
   } else if (result === 'hotspot' || result === 'select-item' || result === 'read-logbook') {
-    if (state.puzzlesSolved.length > before) playSolve();
-    else if (state.wrongTries > 0 && result === 'hotspot') playClick();
+    if (state.wrongTries > wrongBefore) playWrong();
+    else if (state.featsUnlocked.length > featsBefore) playFeat();
+    else if (state.puzzlesSolved.length > before) playSolve();
     else playClick();
     // The final puzzle flips straight to the results screen; persist the
     // campaign meta exactly once.

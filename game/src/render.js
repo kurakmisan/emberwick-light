@@ -44,7 +44,7 @@ export function drawTitleScreen(ctx, state, meta, t) {
   drawTitleBackground(ctx, t);
   drawText(ctx, 'EMBERWICK LIGHT', 420, 92, 'bold 64px Georgia, serif', '#ffe9a8', 'left');
   drawText(ctx, 'A point-and-click mystery in five rooms', 424, 122, 'italic 20px Georgia, serif', '#f2e3c2');
-  drawText(ctx, '5 ROOMS  ·  14 PUZZLES  ·  18 ITEMS  ·  9 FEATS  ·  2 MODES', 424, 152, 'bold 16px Georgia, serif', '#f2b544');
+  drawText(ctx, '5 ROOMS  ·  14 PUZZLES  ·  19 ITEMS  ·  9 FEATS  ·  2 MODES', 424, 152, 'bold 16px Georgia, serif', '#f2b544');
   ctx.font = '15px Georgia, serif';
   const story = wrapText(ctx, 'The Great Lantern is dark, and the fog fleet sails at dawn. Mara, the keeper’s apprentice, has one night to relight it — with a brass key, a hungry cat, a stopped clock, and a code the sea wrote down.', 620);
   story.forEach((line, i) => drawText(ctx, line, 424, 182 + i * 20, '15px Georgia, serif', '#e8dcc0'));
@@ -62,7 +62,7 @@ export function drawTitleScreen(ctx, state, meta, t) {
     drawText(ctx, m.label, x + 150, y + 26, 'bold 17px Georgia, serif', state.mode === m.id ? '#1c1410' : '#ffe9a8', 'center');
     drawText(ctx, m.sub, x + 150, y + 48, '12px Georgia, serif', state.mode === m.id ? '#3a2a18' : '#c9b896', 'center');
   });
-  drawText(ctx, 'Click a mode, then click anywhere to begin.  Tab cycles hotspots · Enter uses · H hints · 1–9 picks an item', 424, 356, '13px Georgia, serif', '#c9b896');
+  drawText(ctx, 'Click a mode, then click anywhere to begin.  Tab cycles hotspots · Enter uses · H hints · 1–8 picks an item', 424, 356, '13px Georgia, serif', '#c9b896');
   // Campaign map strip.
   drawText(ctx, 'CAMPAIGN MAP — stars earned per room', 424, 392, 'bold 13px Georgia, serif', '#f2b544');
   ROOM_ORDER.forEach((id, i) => {
@@ -91,8 +91,9 @@ export function drawResultsScreen(ctx, state, meta) {
   drawText(ctx, `Best Story ${meta.bestStorySeconds ? formatClock(meta.bestStorySeconds) : '—'}  ·  Best Fog Rush ${meta.bestRushSeconds ? formatClock(meta.bestRushSeconds) : '—'}  ·  Campaign stars ${ROOM_ORDER.reduce((n, id) => n + (meta.roomStars[id] || 0), 0)}/15`, 1240, 92, '12px Georgia, serif', '#9fb4d8', 'right');
   // Score breakdown.
   drawText(ctx, 'SCORE BREAKDOWN', 40, 132, 'bold 15px Georgia, serif', '#f2b544');
-  const puzzleScore = state.puzzlesSolved.length * 100;
-  const featScore = state.featsUnlocked.length * 50;
+  const mult = state.mode === 'rush' ? 2 : 1;
+  const puzzleScore = state.puzzlesSolved.length * 100 * mult;
+  const featScore = state.featsUnlocked.length * 50 * mult;
   const hintPenalty = state.hintsUsed * 25;
   const wrongPenalty = Math.min(100, state.wrongTries * 10);
   const rows = [

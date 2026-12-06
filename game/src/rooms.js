@@ -50,7 +50,3 @@ export const ROOMS = {
 export function roomById(id) {
   return ROOMS[id] || ROOMS.lantern;
 }
-
-export function roomIndex(id) {
-  return ROOM_ORDER.indexOf(id);
-}

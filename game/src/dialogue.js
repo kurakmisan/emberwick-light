@@ -7,6 +7,7 @@ export const NPCS = {
   miso: { name: 'Miso', role: 'The lighthouse cat', color: '#e07840' },
   wren: { name: 'Wren', role: 'Fisher-girl', color: '#57c8b0' },
   aldous: { name: 'Keeper Aldous', role: 'A voice in the logbook', color: '#9fb4d8' },
+  mara: { name: 'Mara', role: 'Keeper’s apprentice', color: '#f2b544' },
 };
 
 // Returns the ordered lines for an NPC in the current state. Each line is
@@ -18,6 +19,12 @@ export function dialogueFor(npcId, state) {
         { who: 'bram', text: 'Listen to her tick! Thirty years silent, and now she sings again.' },
         { who: 'bram', text: 'Take my compass, Mara. North is the one thing fog cannot steal.' },
         { who: 'bram', text: 'The lantern needs a steady hand, not a fast one. Go gently.' },
+      ];
+    }
+    if (state.flags.gearFitted) {
+      return [
+        { who: 'bram', text: 'The gear is in! I can feel her wanting to turn. She only needs winding now.' },
+        { who: 'bram', text: 'The small wrench, Mara — Aldous’s wrench, in the tool drawer. Wind her gently.' },
       ];
     }
     if (state.flags.metBram) {
@@ -66,6 +73,11 @@ export function dialogueFor(npcId, state) {
     return [
       { who: 'aldous', text: '"If the lens ever goes dark: shell, starfish, anchor. The sea keeps its promises." — Aldous' },
       { who: 'aldous', text: '"The crank drinks oil before it turns. The wick drinks flame before it burns." — Aldous' },
+    ];
+  }
+  if (npcId === 'mara') {
+    return [
+      { who: 'mara', text: 'One match left. One lantern. One dawn. Light it, Mara. Light it now.' },
     ];
   }
   return [{ who: npcId, text: '...' }];

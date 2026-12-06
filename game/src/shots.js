@@ -17,7 +17,9 @@ export function applyShot(state, meta, pose) {
     state.mode = 'story';
     state.room = 'lantern';
     state.visitedRooms = ['lantern', 'stairs', 'cottage', 'beach', 'workshop'];
-    setSolved(state, PUZZLES.map((p) => p.id).filter((id) => id !== 'light-the-lantern' && id !== 'fit-the-wick'));
+    // 13/14 solved: everything is ready — only the final strike is left.
+    // The wick IS fitted here: without it the lit lens would be impossible.
+    setSolved(state, PUZZLES.map((p) => p.id).filter((id) => id !== 'light-the-lantern'));
     state.inventory = ['oilCan', 'lensCloth', 'matches', 'compass', 'seaGlass'];
     state.selectedItem = 'matches';
     state.flags = {
@@ -25,7 +27,7 @@ export function applyShot(state, meta, pose) {
       tideCodeKnown: true, tideChestOpen: true, bramWarmed: true, metBram: true, metWren: true,
     };
     state.lanternLit = true; // peak moment: the beam is on, Mara strikes the match
-    state.score = 1365; // 12 puzzles x100 + 4 feats x50 - 1 hint x25 - 1 wrong x10
+    state.score = 1465; // 13 puzzles x100 + 4 feats x50 - 1 hint x25 - 1 wrong x10
     state.elapsed = 277;
     state.frozenClock = '55:23';
     state.hintsUsed = 1;
@@ -33,8 +35,8 @@ export function applyShot(state, meta, pose) {
     state.featsUnlocked = ['cat-whisperer', 'gear-master', 'tide-scholar', 'old-friend'];
     state.fieldNotes = [{ text: 'Why it failed: The matches does not work on the Great Lens (1st wrong try here).', at: 120 }];
     state.objective = 'Light the Great Lantern before dawn!';
-    openDialogue(state, 'bram');
-    state.dialogue.index = 1; // "Take my compass, Mara. North is the one thing fog cannot steal."
+    openDialogue(state, 'mara');
+    state.dialogue.index = 0; // "One match left. One lantern. One dawn."
     return;
   }
   if (pose === 'title') {
@@ -56,7 +58,7 @@ export function applyShot(state, meta, pose) {
     setSolved(state, ['search-drawer', 'unlock-cabinet', 'feed-miso', 'fit-the-gear', 'learn-the-code', 'oil-the-crank']);
     state.inventory = ['gear', 'wrench', 'compass', 'tea', 'rope'];
     state.selectedItem = 'wrench';
-    state.flags = { metBram: true, catFed: true, tideCodeKnown: true };
+    state.flags = { metBram: true, catFed: true, tideCodeKnown: true, gearFitted: true };
     state.score = 650;
     state.elapsed = 372;
     state.frozenClock = '53:48';

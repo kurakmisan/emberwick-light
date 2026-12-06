@@ -31,7 +31,7 @@ export function checkFeats(state) {
     }
     if (earned) {
       state.featsUnlocked.push(feat.id);
-      state.score += 50;
+      state.score += state.mode === 'rush' ? 100 : 50;
       newly.push(feat);
     }
   }

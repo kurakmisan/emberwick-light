@@ -32,10 +32,11 @@ export function isSolved(state, id) {
 }
 
 // Solve a puzzle for the first time: score, toast, objective, feat check.
+// Fog Rush pays double: the same puzzle is worth 200 there, 100 in Story.
 export function solvePuzzle(state, id, message) {
   if (isSolved(state, id)) return false;
   state.puzzlesSolved.push(id);
-  state.score += 100;
+  state.score += state.mode === 'rush' ? 200 : 100;
   if (message) setToast(state, message, 3.5);
   updateObjective(state);
   return true;
@@ -67,9 +68,11 @@ export function updateObjective(state) {
 }
 
 // A wrong use: recorded in the field-notes log with a running count, so the
-// player (and the results screen) can see exactly why it failed.
+// player (and the results screen) can see exactly why it failed — and it
+// costs 10 score, exactly what the results screen's breakdown shows.
 export function recordWrong(state, targetLabel, itemLabel) {
   state.wrongTries += 1;
+  state.score = Math.max(0, state.score - 10);
   const key = targetLabel;
   state.wrongByTarget[key] = (state.wrongByTarget[key] || 0) + 1;
   const n = state.wrongByTarget[key];
@@ -131,6 +134,7 @@ export function useItemOn(state, itemId, hotspotId) {
     case 'clock': {
       if (itemId === 'gear') {
         if (isSolved(state, 'fit-the-gear')) return 'The gear is already seated in the clock.';
+        state.flags.gearFitted = true;
         return done('fit-the-gear', 'The brass gear clicks home. The clock shudders — but will not wind.');
       }
       if (itemId === 'wrench') {

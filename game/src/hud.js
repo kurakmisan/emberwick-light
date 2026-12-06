@@ -39,7 +39,7 @@ export function drawInventoryStrip(ctx, state) {
   ctx.fillStyle = 'rgba(20,16,12,0.92)';
   roundRect(ctx, 8, 372, 560, 100, 10); ctx.fill();
   ctx.strokeStyle = '#8a6a3a'; ctx.lineWidth = 1.5; ctx.stroke();
-  drawText(ctx, `INVENTORY — ${state.inventory.length}/18`, 20, 390, 'bold 12px Georgia, serif', '#f2b544');
+  drawText(ctx, `INVENTORY — ${state.inventory.length}/19`, 20, 390, 'bold 12px Georgia, serif', '#f2b544');
   drawText(ctx, state.selectedItem ? `Selected: ${itemName(state.selectedItem)} — click a hotspot to use it` : 'Click an item, then click a hotspot', 150, 390, '12px Georgia, serif', '#c9b896');
   const pages = Math.max(1, Math.ceil(state.inventory.length / s.max));
   const page = Math.min(state.inventoryPage || 0, pages - 1);
@@ -93,11 +93,15 @@ export function drawMiniMap(ctx, state) {
     const room = ROOMS[id];
     const visited = state.visitedRooms.includes(id);
     const stars = roomStars(state, id, PUZZLES);
-    ctx.fillStyle = state.room === id ? '#f2b544' : visited ? '#3a2f5e' : '#241d33';
+    const current = state.room === id;
+    // The current room's chip is gold, so its name and stars must be dark.
+    const ink = current ? '#2c2118' : '#f2e3c2';
+    const starInk = current ? '#2c2118' : '#f2b544';
+    ctx.fillStyle = current ? '#f2b544' : visited ? '#3a2f5e' : '#241d33';
     roundRect(ctx, x, 398, w, 44, 6); ctx.fill();
-    ctx.strokeStyle = state.room === id ? '#ffe9a8' : '#8a6a3a'; ctx.lineWidth = 1.5; ctx.stroke();
-    drawText(ctx, room.short, x + w / 2, 416, 'bold 11px Georgia, serif', '#f2e3c2', 'center');
-    drawText(ctx, '★'.repeat(stars) + '☆'.repeat(3 - stars), x + w / 2, 434, '11px Georgia, serif', '#f2b544', 'center');
+    ctx.strokeStyle = current ? '#ffe9a8' : '#8a6a3a'; ctx.lineWidth = 1.5; ctx.stroke();
+    drawText(ctx, room.short, x + w / 2, 416, 'bold 11px Georgia, serif', ink, 'center');
+    drawText(ctx, '★'.repeat(stars) + '☆'.repeat(3 - stars), x + w / 2, 434, '11px Georgia, serif', starInk, 'center');
   });
   const done = ROOM_ORDER.reduce((n, id) => n + puzzlesInRoom(state, id, PUZZLES).solved, 0);
   drawText(ctx, `Rooms visited ${state.visitedRooms.length}/5 · Puzzles ${done}/14`, 938, 462, '11px Georgia, serif', '#c9b896');
@@ -112,17 +116,22 @@ export function drawFieldNotes(ctx, state) {
 }
 
 // Dialogue box with speaker name, line, and "click to continue".
+// Fully opaque (no scene text ghosts through it), sized to its lines and
+// bottom-anchored at y 356, narrow enough that Mara (x >= 1034) stays clear.
 export function drawDialogueBox(ctx, state) {
   const line = currentDialogueLine(state);
   if (!line) return;
-  ctx.fillStyle = 'rgba(16,12,8,0.95)';
-  roundRect(ctx, 180, 252, 920, 104, 10); ctx.fill();
-  ctx.strokeStyle = line.color; ctx.lineWidth = 2.5; ctx.stroke();
-  drawText(ctx, line.speaker.toUpperCase(), 204, 278, 'bold 14px Georgia, serif', line.color);
-  drawText(ctx, `(${line.index + 1}/${line.total})  —  click to continue`, 1060, 278, '11px Georgia, serif', '#c9b896', 'right');
   ctx.font = '16px Georgia, serif';
-  const lines = wrapText(ctx, line.text, 872);
-  lines.slice(0, 3).forEach((l, i) => drawText(ctx, l, 204, 304 + i * 21, '16px Georgia, serif', '#f7efdc'));
+  const lines = wrapText(ctx, line.text, 832);
+  const shown = lines.slice(0, 3);
+  const height = 30 + shown.length * 21 + 12;
+  const y = 356 - height;
+  ctx.fillStyle = '#100c08';
+  roundRect(ctx, 140, y, 880, height, 10); ctx.fill();
+  ctx.strokeStyle = line.color; ctx.lineWidth = 2.5; ctx.stroke();
+  drawText(ctx, line.speaker.toUpperCase(), 164, y + 26, 'bold 14px Georgia, serif', line.color);
+  drawText(ctx, `(${line.index + 1}/${line.total})  —  click to continue`, 1000, y + 26, '11px Georgia, serif', '#c9b896', 'right');
+  shown.forEach((l, i) => drawText(ctx, l, 164, y + 52 + i * 21, '16px Georgia, serif', '#f7efdc'));
 }
 
 // Pulsing hotspot markers + hover label. The marker is the cursor's answer:
@@ -183,6 +192,12 @@ export function hintFor(state) {
 }
 
 export function useHint(state) {
+  // Fog Rush gives no hints: the fog shows no mercy.
+  if (state.mode === 'rush') {
+    state.toast = 'No hints in Fog Rush — the fog shows no mercy.';
+    state.toastUntil = state.elapsed + 4;
+    return;
+  }
   state.hintsUsed += 1;
   state.score = Math.max(0, state.score - 25);
   state.hintText = hintFor(state);
