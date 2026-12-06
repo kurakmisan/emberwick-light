@@ -35,7 +35,7 @@ export function applyShot(state, meta, pose) {
     state.wrongTries = 1;
     state.wrongPenaltyTotal = 10; // the 1 wrong try actually deducted 10
     state.featsUnlocked = ['cat-whisperer', 'gear-master', 'tide-scholar', 'old-friend'];
-    state.fieldNotes = [{ text: 'Why it failed: The matches does not work on the Great Lens (1st wrong try here).', at: 120 }];
+    state.fieldNotes = [{ text: 'Why it failed: The matches do not work on the Great Lens (1st wrong try here).', at: 120 }];
     state.objective = 'Light the Great Lantern before dawn!';
     openDialogue(state, 'mara');
     state.dialogue.index = 0; // "One match left. One lantern. One dawn."
@@ -95,10 +95,11 @@ export function applyShot(state, meta, pose) {
     state.wrongPenaltyTotal = 20; // the 2 wrong tries actually deducted 20
     state.featsUnlocked = ['first-light', 'cat-whisperer', 'gear-master', 'tide-scholar', 'speed-keeper', 'collector', 'old-friend'];
     state.fieldNotes = [
-      { text: 'Why it failed: The matches does not work on the Great Lens (1st wrong try here).', at: 120 },
+      { text: 'Why it failed: The matches do not work on the Great Lens (1st wrong try here).', at: 120 },
       { text: 'Why it failed: The brass key does not work on the tide chest (2nd wrong try here).', at: 301 },
     ];
     meta.bestStorySeconds = 493;
+    meta.bestRushSeconds = 588; // same campaign meta as the title pose: a best time never disappears
     meta.roomStars = { lantern: 3, stairs: 3, cottage: 3, beach: 3, workshop: 3 };
     meta.feats = state.featsUnlocked.slice();
     return;

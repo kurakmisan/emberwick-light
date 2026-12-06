@@ -70,7 +70,7 @@ export function updateObjective(state) {
 // A wrong use: recorded in the field-notes log with a running count, so the
 // player (and the results screen) can see exactly why it failed — and it
 // costs 10 score, exactly what the results screen's breakdown shows.
-export function recordWrong(state, targetLabel, itemLabel) {
+export function recordWrong(state, targetLabel, itemId) {
   state.wrongTries += 1;
   // Deduct exactly 10 — or whatever score is left at the floor of 0 —
   // and record the ACTUAL amount deducted, so the results breakdown sums.
@@ -80,11 +80,14 @@ export function recordWrong(state, targetLabel, itemLabel) {
   const key = targetLabel;
   state.wrongByTarget[key] = (state.wrongByTarget[key] || 0) + 1;
   const n = state.wrongByTarget[key];
+  // "The matches" is plural; every other item name is singular.
+  const verb = itemId === 'matches' ? 'do not work' : 'does not work';
+  const itemLabel = readableItem(itemId);
   addFieldNote(
     state,
-    `Why it failed: ${itemLabel} does not work on ${targetLabel} (${n}${n === 1 ? 'st' : n === 2 ? 'nd' : n === 3 ? 'rd' : 'th'} wrong try here).`,
+    `Why it failed: ${itemLabel} ${verb} on ${targetLabel} (${n}${n === 1 ? 'st' : n === 2 ? 'nd' : n === 3 ? 'rd' : 'th'} wrong try here).`,
   );
-  setToast(state, `${itemLabel} does not work on ${targetLabel}.`, 2.5);
+  setToast(state, `${itemLabel} ${verb} on ${targetLabel}.`, 2.5);
 }
 
 // The heart of the game: using an item on a hotspot. Returns a message for
@@ -188,8 +191,9 @@ export function useItemOn(state, itemId, hotspotId) {
 }
 
 function fail(state, targetLabel, itemId) {
-  recordWrong(state, targetLabel, readableItem(itemId));
-  return `${readableItem(itemId)} does not work on ${targetLabel}.`;
+  recordWrong(state, targetLabel, itemId);
+  const verb = itemId === 'matches' ? 'do not work' : 'does not work';
+  return `${readableItem(itemId)} ${verb} on ${targetLabel}.`;
 }
 
 function readableItem(itemId) {

@@ -146,11 +146,20 @@ export function drawHotspotMarkers(ctx, state, t) {
     const isHover = state.hoverHotspot === h.id;
     const isFocus = list[state.focusedHotspot] && list[state.focusedHotspot].id === h.id;
     const color = h.kind === 'walk' ? '#57b8e8' : h.verb === 'Talk' ? '#57c8b0' : '#f2b544';
+    const r = 12 + pulse * 4;
+    const lw = isHover || isFocus ? 3 : 2;
     ctx.save();
+    // Dark underlay so the ring reads on any background (gold on gold).
+    ctx.globalAlpha = 0.9;
+    ctx.strokeStyle = '#14100c';
+    ctx.lineWidth = lw + 3;
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = '#14100c';
+    ctx.beginPath(); ctx.arc(cx, cy, 5, 0, Math.PI * 2); ctx.fill();
     ctx.globalAlpha = 0.55 + 0.35 * pulse;
     ctx.strokeStyle = color;
-    ctx.lineWidth = isHover || isFocus ? 3 : 2;
-    ctx.beginPath(); ctx.arc(cx, cy, 12 + pulse * 4, 0, Math.PI * 2); ctx.stroke();
+    ctx.lineWidth = lw;
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
     ctx.globalAlpha = 1;
     ctx.fillStyle = color;
     ctx.beginPath(); ctx.arc(cx, cy, 3.5, 0, Math.PI * 2); ctx.fill();
