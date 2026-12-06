@@ -35,7 +35,7 @@ page.on('pageerror', (e) => errors.push('pageerror: ' + e.message));
 page.on('request', (r) => {
   if (!r.url().startsWith('http://127.0.0.1:8125')) errors.push('external request: ' + r.url());
 });
-await page.goto('http://127.0.0.1:8125/');
+await page.goto('http://127.0.0.1:8125/?debug');
 await page.waitForFunction(() => window.__emberwick, null, { timeout: 10000 });
 
 // Click at view coordinates (1280x480) using the real mouse.

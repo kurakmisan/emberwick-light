@@ -72,7 +72,11 @@ export function updateObjective(state) {
 // costs 10 score, exactly what the results screen's breakdown shows.
 export function recordWrong(state, targetLabel, itemLabel) {
   state.wrongTries += 1;
-  state.score = Math.max(0, state.score - 10);
+  // Deduct exactly 10 — or whatever score is left at the floor of 0 —
+  // and record the ACTUAL amount deducted, so the results breakdown sums.
+  const deducted = Math.min(10, state.score);
+  state.score -= deducted;
+  state.wrongPenaltyTotal = (state.wrongPenaltyTotal || 0) + deducted;
   const key = targetLabel;
   state.wrongByTarget[key] = (state.wrongByTarget[key] || 0) + 1;
   const n = state.wrongByTarget[key];

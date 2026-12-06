@@ -31,7 +31,9 @@ export function applyShot(state, meta, pose) {
     state.elapsed = 277;
     state.frozenClock = '55:23';
     state.hintsUsed = 1;
+    state.hintPenaltyTotal = 25; // the 1 hint actually deducted 25
     state.wrongTries = 1;
+    state.wrongPenaltyTotal = 10; // the 1 wrong try actually deducted 10
     state.featsUnlocked = ['cat-whisperer', 'gear-master', 'tide-scholar', 'old-friend'];
     state.fieldNotes = [{ text: 'Why it failed: The matches does not work on the Great Lens (1st wrong try here).', at: 120 }];
     state.objective = 'Light the Great Lantern before dawn!';
@@ -88,7 +90,9 @@ export function applyShot(state, meta, pose) {
     state.elapsed = 493;
     state.frozenClock = '51:47';
     state.hintsUsed = 1;
+    state.hintPenaltyTotal = 25; // the 1 hint actually deducted 25
     state.wrongTries = 2;
+    state.wrongPenaltyTotal = 20; // the 2 wrong tries actually deducted 20
     state.featsUnlocked = ['first-light', 'cat-whisperer', 'gear-master', 'tide-scholar', 'speed-keeper', 'collector', 'old-friend'];
     state.fieldNotes = [
       { text: 'Why it failed: The matches does not work on the Great Lens (1st wrong try here).', at: 120 },

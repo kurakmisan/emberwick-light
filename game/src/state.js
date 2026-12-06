@@ -65,6 +65,12 @@ export function createState(mode) {
     fieldNotes: [], // cause-and-effect log: every failed use, with counts
     wrongTries: 0,
     wrongByTarget: {},
+    // Actual score deducted by wrong tries / hints so far. The results
+    // screen displays THESE totals (not a recomputed formula), so its
+    // breakdown always sums to TOTAL — even past 10 wrong tries, even
+    // when a penalty hits the score floor of 0 and deducts nothing.
+    wrongPenaltyTotal: 0,
+    hintPenaltyTotal: 0,
     hintsUsed: 0,
     hintText: '',
     score: 0,

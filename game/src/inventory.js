@@ -1,4 +1,4 @@
-// Emberwick Light — the 18 collectable items.
+// Emberwick Light — the 19 collectable items.
 // Each item knows its name, its short description and how to draw its own
 // icon on a canvas, so the inventory strip never needs an image file.
 export const ITEMS = {

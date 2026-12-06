@@ -117,21 +117,22 @@ export function drawFieldNotes(ctx, state) {
 
 // Dialogue box with speaker name, line, and "click to continue".
 // Fully opaque (no scene text ghosts through it), sized to its lines and
-// bottom-anchored at y 356, narrow enough that Mara (x >= 1034) stays clear.
+// bottom-anchored at y 356. Narrow (x 300–1020) so the left-side hotspots
+// — walk, lectern, reservoir, workbench — stay visible while talking.
 export function drawDialogueBox(ctx, state) {
   const line = currentDialogueLine(state);
   if (!line) return;
   ctx.font = '16px Georgia, serif';
-  const lines = wrapText(ctx, line.text, 832);
+  const lines = wrapText(ctx, line.text, 672);
   const shown = lines.slice(0, 3);
-  const height = 30 + shown.length * 21 + 12;
+  const height = 22 + shown.length * 21 + 8;
   const y = 356 - height;
   ctx.fillStyle = '#100c08';
-  roundRect(ctx, 140, y, 880, height, 10); ctx.fill();
+  roundRect(ctx, 300, y, 720, height, 10); ctx.fill();
   ctx.strokeStyle = line.color; ctx.lineWidth = 2.5; ctx.stroke();
-  drawText(ctx, line.speaker.toUpperCase(), 164, y + 26, 'bold 14px Georgia, serif', line.color);
-  drawText(ctx, `(${line.index + 1}/${line.total})  —  click to continue`, 1000, y + 26, '11px Georgia, serif', '#c9b896', 'right');
-  shown.forEach((l, i) => drawText(ctx, l, 164, y + 52 + i * 21, '16px Georgia, serif', '#f7efdc'));
+  drawText(ctx, line.speaker.toUpperCase(), 324, y + 22, 'bold 14px Georgia, serif', line.color);
+  drawText(ctx, `(${line.index + 1}/${line.total})  —  click to continue`, 1000, y + 22, '11px Georgia, serif', '#c9b896', 'right');
+  shown.forEach((l, i) => drawText(ctx, l, 324, y + 44 + i * 21, '16px Georgia, serif', '#f7efdc'));
 }
 
 // Pulsing hotspot markers + hover label. The marker is the cursor's answer:
@@ -199,7 +200,11 @@ export function useHint(state) {
     return;
   }
   state.hintsUsed += 1;
-  state.score = Math.max(0, state.score - 25);
+  // Deduct exactly 25 — or whatever score is left — and record the ACTUAL
+  // amount, so the results breakdown always sums to TOTAL.
+  const deducted = Math.min(25, state.score);
+  state.score -= deducted;
+  state.hintPenaltyTotal = (state.hintPenaltyTotal || 0) + deducted;
   state.hintText = hintFor(state);
   state.toast = `HINT: ${state.hintText}`;
   state.toastUntil = state.elapsed + 5;

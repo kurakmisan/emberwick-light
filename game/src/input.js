@@ -1,7 +1,7 @@
 // Emberwick Light — input: mouse and keyboard.
 // The cursor answers at once: hovering a hotspot shows its verb and label;
 // clicking uses the selected item or examines. Keyboard play is complete:
-// Tab cycles hotspots, Enter uses, 1-9 picks an inventory item, H hints.
+// Tab cycles hotspots, Enter uses, 1-8 picks an inventory item, H hints.
 import { hotspotAt, hotspotsInRoom, examineHotspot, useOnHotspot, walkTo, readLogbook, hotspotById } from './hotspots.js';
 import { selectItem, hasItem } from './inventory.js';
 import { advanceDialogue } from './dialogue.js';

@@ -43,7 +43,7 @@ page.on('request', (r) => {
   if (!r.url().startsWith('http://127.0.0.1:8124')) errors.push('external request: ' + r.url());
 });
 for (const [file, pose] of SHOTS) {
-  await page.goto('http://127.0.0.1:8124/?shot=' + pose);
+  await page.goto('http://127.0.0.1:8124/?shot=' + pose + '&debug');
   await page.waitForFunction(() => document.title === 'shot-ready', null, { timeout: 15000 });
   await page.waitForTimeout(400);
   await page.screenshot({ path: join(shotsDir, file), type: 'jpeg', quality: 82 });

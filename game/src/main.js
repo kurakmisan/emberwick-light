@@ -153,11 +153,14 @@ requestAnimationFrame(frame);
 
 // Playtest hook: the automated playtest drives the real click handlers
 // through this handle, and reads real state back. It is the game's own
-// input path, not a shortcut around it.
-window.__emberwick = {
-  get state() { return state; },
-  get meta() { return meta; },
-  clickAt(x, y) { return handleClick(state, x, y); },
-  key(k) { return handleKey(state, k); },
-  start(mode) { startRun(mode || 'story'); },
-};
+// input path, not a shortcut around it. Exposed only with ?debug, so the
+// shipped build carries no DevTools handle into the game.
+if (new URLSearchParams(window.location.search).has('debug')) {
+  window.__emberwick = {
+    get state() { return state; },
+    get meta() { return meta; },
+    clickAt(x, y) { return handleClick(state, x, y); },
+    key(k) { return handleKey(state, k); },
+    start(mode) { startRun(mode || 'story'); },
+  };
+}

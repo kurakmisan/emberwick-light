@@ -94,8 +94,10 @@ export function drawResultsScreen(ctx, state, meta) {
   const mult = state.mode === 'rush' ? 2 : 1;
   const puzzleScore = state.puzzlesSolved.length * 100 * mult;
   const featScore = state.featsUnlocked.length * 50 * mult;
-  const hintPenalty = state.hintsUsed * 25;
-  const wrongPenalty = Math.min(100, state.wrongTries * 10);
+  // Penalties shown are the ACTUAL amounts deducted during the run (kept
+  // in state), never a recomputed formula — the rows always sum to TOTAL.
+  const hintPenalty = state.hintPenaltyTotal || 0;
+  const wrongPenalty = state.wrongPenaltyTotal || 0;
   const rows = [
     [`Puzzles solved ${state.puzzlesSolved.length}/14`, `+${puzzleScore}`],
     [`Feats earned ${state.featsUnlocked.length}/9`, `+${featScore}`],
@@ -132,8 +134,10 @@ export function drawResultsScreen(ctx, state, meta) {
     const row = Math.floor(i / 2);
     drawText(ctx, `★ ${f.name}`, 480 + col * 190, 354 + row * 19, '12px Georgia, serif', '#ffe9a8');
   });
-  // Cause-and-effect panel: why it failed.
-  drawText(ctx, 'WHY IT FAILED — FIELD NOTES', 880, 132, 'bold 15px Georgia, serif', '#d8a24a');
+  // Cause-and-effect panel: why it failed. On a win the run did not fail,
+  // so the title says so — "WHY IT FAILED" next to "THE LANTERN BURNS!"
+  // would contradict itself.
+  drawText(ctx, state.won ? 'FIELD NOTES' : 'WHY IT FAILED — FIELD NOTES', 880, 132, 'bold 15px Georgia, serif', '#d8a24a');
   const notes = state.fieldNotes.slice(0, 8);
   if (notes.length === 0) drawText(ctx, 'No wrong tries. A flawless run.', 880, 158, '13px Georgia, serif', '#57c8b0');
   ctx.font = '12px Georgia, serif';
