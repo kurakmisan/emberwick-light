@@ -18,7 +18,7 @@ The Great Lantern is dark, and the fog fleet sails at dawn. Mara, the keeper's a
 - **9 feats** (First Light, Cat Whisperer, Gear Master, Tide Scholar, Speed Keeper, No Hint Run, Collector, Sharp Eyes, Old Friend).
 - **2 modes**: Story (untimed, hints allowed) and Fog Rush (timed to dawn, score ×2, no hints).
 - **NPCs who remember**: Old Bram, Miso the cat and Wren the fisher-girl change what they say after you help them — and remember what you did.
-- **Cause and effect, on screen**: every failed use is written into the Field Notes log with a running count ("Why it failed: the matches does not work on the Great Lens (1st wrong try here)"), and the results screen explains your run with a per-room bar graph.
+- **Cause and effect, on screen**: every failed use is written into the Field Notes log with a running count ("Why it failed: the matches do not work on the Great Lens (1st wrong try here)"), and the results screen explains your run with a per-room bar graph.
 - **Meta-progress**: a campaign map with stars per room, best times and feats, saved between sessions.
 - **Feel**: a cursor that answers at once (gold ring = usable, green = talk, blue = walk), hover labels with the verb, keyboard play (Tab cycles hotspots, Enter uses, 1–8 picks an item, H hints), and generated WebAudio sounds (no audio files).
 
